@@ -7,7 +7,6 @@ import { site } from "@/config/site";
 const LINKS = [
   { href: "/#clients", label: "Clients" },
   { href: "/#systems", label: "Work" },
-  { href: "/#content", label: "Content" },
   { href: "/#archive", label: "Archive" },
 ];
 

@@ -6,8 +6,8 @@ red, a two-digit number, a label — so a long page reads as chapters of one
 document rather than a stack of designs.
 
 The page declares its own shape up front: a numbered contents list, then
-clients, then work split into the two halves of the practice, then the writing,
-the archive and contact.
+clients, then work split into the two halves of the practice, then the archive
+and contact.
 
 **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · GSAP
 (ScrollTrigger, SplitText, ScrambleText) · Lenis · Three.js
@@ -23,8 +23,7 @@ them count toward first-load JS.
   statement itself ([`HeroTitle`](components/HeroTitle.tsx)) rises in letter by
   letter, thins out near the cursor (Geist is a variable face) and its lines
   drift apart as you scroll away.
-- **Kinetic type** — section titles rise out of masked lines, the content
-  standfirst lights up word by word as you read, and the contact heading
+- **Kinetic type** — section titles rise out of masked lines and the contact heading
   assembles itself from scattered letters.
 - **Scroll** — Lenis drives GSAP's ticker so ScrollTrigger never lags the
   page. Hairlines draw in from the left, project images wipe up and parallax,
@@ -64,7 +63,7 @@ npm run build    # production build
 Everything lives in [`config/site.ts`](config/site.ts):
 
 - **`site`** — name, roles, location, the hero statement, the intro, the two
-  disciplines, skills, stats, the writing practice and contact copy. `socials`
+  disciplines, skills, stats and contact copy. `socials`
   entries that are empty strings are hidden automatically.
 - **`site.index`** — the numbered contents list. Each entry's `href` must match
   a section `id` on the page.
@@ -95,8 +94,8 @@ render a typographic panel instead of a borrowed stock photo.
 
 ## Client logos
 
-Marks live in `public/logos/` (`agency/` holds the brands the copy was written
-for). They arrive from a dozen different brands in a dozen different palettes,
+Marks live in `public/logos/` (`agency/` holds the agency brands from campaign
+work). They arrive from a dozen different brands in a dozen different palettes,
 so **every file is stored as a white silhouette with an alpha channel**,
 whatever colour the brand actually uses.
 

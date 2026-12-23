@@ -13,7 +13,7 @@ export default function Archive({ items }: { items: ArchiveItem[] }) {
   return (
     <section id="archive" className="shell scroll-mt-14 py-20 sm:py-28">
       <SectionHead
-        n="06"
+        n="05"
         label="Archive"
         title="Also shipped."
         note="Smaller builds, client sites and experiments that don't carry a full case study."
@@ -53,14 +53,16 @@ export default function Archive({ items }: { items: ArchiveItem[] }) {
               </p>
 
               <div className="flex gap-5 sm:col-span-2 sm:justify-end">
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="label link-ul text-muted-auto"
-                >
-                  Code
-                </a>
+                {item.private ? null : (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="label link-ul text-muted-auto"
+                  >
+                    Code
+                  </a>
+                )}
                 {item.live ? (
                   <a
                     href={item.live}

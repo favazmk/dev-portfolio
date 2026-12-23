@@ -20,7 +20,7 @@ export interface CaseSection {
 
 export interface Project {
   slug: string;
-  /** Exact GitHub repo name — merges live API data */
+  /** Exact GitHub repo name. "" hides the Source link, for private repos. */
   repo: string;
   track: Track;
   title: string;
@@ -50,13 +50,13 @@ export const site = {
   fullName: "Muhammed Favaz MK",
   initials: "FMK",
   role: "Full-Stack Web Developer",
-  secondRole: "Content Writer & Digital Strategist",
+  secondRole: "Web Developer at The Web Branding",
   location: "Kochi, Kerala, India",
   availability: "Open for work",
   year: "2026",
 
   tagline:
-    "I build web products that handle money, data and real customers — and write the words that sell them.",
+    "I build web products that handle money, data and real customers — from the first commit to the live domain.",
 
   /** The big hero statement, set one line per array entry */
   statement: ["Systems", "that ship."],
@@ -66,7 +66,7 @@ export const site = {
   github: "favazmk",
 
   /** Set this to the production domain after deploying */
-  url: "https://favazmk.vercel.app",
+  url: "https://dev-portfolio-gold-six.vercel.app",
 
   socials: {
     github: "https://github.com/favazmk",
@@ -77,8 +77,8 @@ export const site = {
 
   /** The two oversized scrolling bands — one after the contents, one before contact */
   kinetic: {
-    opening: ["Build", "Write", "Ship", "Repeat"],
-    closing: ["Systems that ship", "Words that sell"],
+    opening: ["Design", "Build", "Ship", "Repeat"],
+    closing: ["Systems that ship", "Sites that land"],
   },
 
   /** Numbered contents list, mirroring the section ids on the page */
@@ -87,15 +87,14 @@ export const site = {
     { n: "02", label: "Clients", href: "#clients" },
     { n: "03", label: "Platforms & Systems", href: "#systems" },
     { n: "04", label: "Brand & Marketing Sites", href: "#craft" },
-    { n: "05", label: "Content & Strategy", href: "#content" },
-    { n: "06", label: "Archive", href: "#archive" },
-    { n: "07", label: "Contact", href: "#contact" },
+    { n: "05", label: "Archive", href: "#archive" },
+    { n: "06", label: "Contact", href: "#contact" },
   ],
 
   intro: [
-    "I'm a full-stack developer and content strategist working with businesses across the UAE and India — clinics, freight, events, cafés, retail.",
+    "I'm a full-stack developer at The Web Branding, working with businesses across the UAE and India — clinics, freight, events, cafés, retail — and taking on freelance builds of my own.",
     "Half my work is plumbing: payments, databases, admin panels, the parts that have to be right or someone loses money. The other half is making a page feel like somewhere worth staying.",
-    "Before the code, I spent three years writing — 200+ scripts and ad copy for international brands. That side never stopped; it just moved upstream of the build.",
+    "Most of what I build ends up on a client's own domain, run by people who never open the code. So the admin panel, the handover and the redirects from the old site get the same care as the home page.",
   ],
 
   bio:
@@ -127,13 +126,13 @@ export const site = {
     },
     {
       n: "02",
-      title: "Content & Strategy",
-      note: "Three years writing scripts, ad copy and positioning for creators and international brands.",
+      title: "Motion & 3D",
+      note: "Scroll-driven scenes that stay fast, survive a reload and respect reduced motion.",
       points: [
-        "200+ long-form video scripts written",
-        "Ad copy for 16 international brands",
-        "Content planning and brand positioning",
-        "Thumbnails, posters and short-form editing",
+        "Scroll film — GSAP ScrollTrigger and Lenis",
+        "Real-time 3D — Three.js and custom shaders",
+        "Maps and globes — d3-geo and MapLibre",
+        "A readable static version for reduced motion",
       ],
     },
   ],
@@ -141,31 +140,15 @@ export const site = {
   skills: [
     "TypeScript", "Next.js", "React", "Node & Express", "Prisma / SQL",
     "Stripe & Razorpay", "Firebase", "GSAP", "Astro", "Tailwind CSS",
-    "Copywriting", "Content Strategy",
+    "Three.js", "MySQL", "PHP", "n8n",
   ],
 
   stats: [
-    { value: "30+", label: "Repositories shipped" },
-    { value: "31", label: "Brands worked with" },
-    { value: "200+", label: "Scripts written" },
-    { value: "3+", label: "Years writing" },
+    { value: "53", label: "GitHub repositories" },
+    { value: "46", label: "Brands worked with" },
+    { value: "12", label: "Live on client domains" },
+    { value: "2", label: "Years building for the web" },
   ],
-
-  /** The content-writing practice, carried over from the earlier portfolio */
-  content: {
-    standfirst:
-      "Before the code there were three years of words — scripts for creators, ad copy for international brands, and the strategy underneath both.",
-    body: [
-      "I've written over 200 scripts and built ad copy and content strategies for brands across the Gulf and India, shaping how creators say what they mean.",
-      "It's the same instinct as the engineering work: find the thing that actually matters, cut everything else, and make what's left impossible to misread.",
-    ],
-    services: [
-      { n: "01", title: "Strategic content planning", note: "Clear, consistent plans that keep creators and brands shipping." },
-      { n: "02", title: "Brand & creator growth", note: "Building identity, improving reach, growing without gimmicks." },
-      { n: "03", title: "Graphic design", note: "Modern graphics and thumbnails that earn the click honestly." },
-      { n: "04", title: "Video editing & production", note: "Short-form cuts built for how people actually watch." },
-    ],
-  },
 
   contact: {
     heading: "Let's talk",
@@ -176,7 +159,8 @@ export const site = {
 /* ---------------------------------------------------------------------------
  * CLIENTS
  * Marks are normalised to white silhouettes so a mixed set reads as one wall.
- * `work` distinguishes brands I built for from brands I wrote for.
+ * `work` separates brands I built for from agency brands whose campaigns I
+ * worked on.
  * ------------------------------------------------------------------------ */
 export interface Client {
   name: string;
@@ -185,6 +169,21 @@ export interface Client {
 }
 
 export const clients: Client[] = [
+  { name: "STEPS Clinic", logo: "/logos/steps.png", work: "build" },
+  { name: "Little Cherries", logo: "/logos/little-cherries.png", work: "build" },
+  { name: "Alnajd Decor", logo: "/logos/alnajd.png", work: "build" },
+  { name: "German Mirror", logo: "/logos/german-mirror.png", work: "build" },
+  { name: "Bun Mee", logo: "/logos/bun-mee.png", work: "build" },
+  { name: "Speed Point", logo: "/logos/speed-point.png", work: "build" },
+  { name: "Lyon Movers", logo: "/logos/lyon-movers.png", work: "build" },
+  { name: "Greenway Cargo", logo: "/logos/greenway-cargo.png", work: "build" },
+  { name: "HarrietBuildesign", logo: "/logos/harriet.png", work: "build" },
+  { name: "Mio Frames", logo: "", work: "build" },
+  { name: "Nimisha", logo: "", work: "build" },
+  { name: "Fly Wheel", logo: "", work: "build" },
+  { name: "Haya Digital", logo: "", work: "build" },
+  { name: "Rodos Kitchen", logo: "/logos/rodos.png", work: "build" },
+  { name: "Royal Marble", logo: "/logos/royal-marble.png", work: "build" },
   { name: "Pandur", logo: "/logos/pandur.svg", work: "build" },
   { name: "MENAARC", logo: "/logos/menaarc.svg", work: "build" },
   { name: "Safeway Switchgears", logo: "/logos/safeway.png", work: "build" },
@@ -226,6 +225,189 @@ export const clients: Client[] = [
  * ------------------------------------------------------------------------ */
 export const projects: Project[] = [
   /* ===================== SYSTEMS ===================== */
+  {
+    slug: "steps-clinic",
+    logo: "/logos/steps.png",
+    repo: "",
+    track: "systems",
+    title: "STEPS Clinic",
+    client: "STEPS Clinic — Al Nahda, Dubai",
+    summary:
+      "Two clinic sites from one codebase — polyclinic and aesthetics — with live appointment booking and a lead inbox for paid ads.",
+    standfirst:
+      "One clinic, two audiences. Someone with a fever and someone considering a skin treatment should not land on the same page, but the booking system behind them is the same.",
+    date: "DEC 2026",
+    live: "https://stepsclinic.ae",
+    image: "/work/steps.webp",
+    tags: ["Healthcare", "Booking"],
+    language: "Astro",
+    stack: ["Astro", "TypeScript", "PHP", "SQLite"],
+    facts: [
+      { label: "Role", value: "Design, build, deploy" },
+      { label: "Sites", value: "Polyclinic + aesthetics" },
+      { label: "Pages", value: "220+ across both" },
+      { label: "Booking", value: "Wellnox API" },
+    ],
+    sections: [
+      {
+        heading: "Two sites, one booking flow.",
+        body: [
+          "stepsclinic.ae and aesthetic.stepsclinic.ae look and read differently, but they live in one workspace. The booking flow, the accessible dropdowns and the icons are shared code, so a fix to booking reaches both sites at once.",
+          "Appointments go to Wellnox, the clinic's own booking system, through a small PHP proxy. The API key stays on the server and never reaches the browser.",
+        ],
+        points: [
+          "Shared booking flow across both sites",
+          "Server-side proxy to the clinic's booking system",
+          "Doctors not in the system fall back to call or WhatsApp",
+          "Static Astro pages on ordinary shared hosting",
+        ],
+      },
+      {
+        heading: "Ads need somewhere to land, and leads need somewhere to go.",
+        body: [
+          "Paid campaigns get their own landing page, kept out of search. Each enquiry is saved with the click ID and campaign tags that brought it in, so the clinic can see which ad produced which lead.",
+          "Staff work through those leads in a password-protected inbox with status, date filters, search and CSV export.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "little-cherries",
+    logo: "/logos/little-cherries.png",
+    repo: "",
+    track: "systems",
+    title: "Little Cherries",
+    client: "Little Cherries — Abu Dhabi, UAE",
+    summary:
+      "Kids' wear store moved off Shopify onto its own engine: 40 products, shop-by-age, UAE delivery rules and an admin the client runs.",
+    standfirst:
+      "Parents shop by age before they shop by style. The store is built around that, and around never showing a price the checkout won't honour.",
+    date: "DEC 2026",
+    live: "https://littlecherries.ae",
+    image: "/work/little-cherries.webp",
+    tags: ["E-commerce", "Migration"],
+    language: "TypeScript",
+    stack: ["Next.js 15", "MySQL", "Tailwind CSS", "Hostinger"],
+    facts: [
+      { label: "Role", value: "Design, build, deploy" },
+      { label: "Built on", value: "Zevaa Commerce Engine" },
+      { label: "Catalogue", value: "40 products" },
+      { label: "From", value: "Shopify" },
+    ],
+    sections: [
+      {
+        heading: "The shared engine, under a very different skin.",
+        body: [
+          "This is a client store built from the Zevaa commerce engine. Orders, stock, coupons and the admin come from the core. The scrapbook look, the hand-drawn accents and the shop-by-age navigation belong to Little Cherries alone.",
+          "Every old Shopify URL redirects to its new page, so existing links and search results keep working.",
+        ],
+      },
+      {
+        heading: "The price shown is the price charged.",
+        body: [
+          "Delivery is a flat rate, free above a threshold, and free on a first order. That last rule is the awkward one: it has to know whether this shopper has ordered before, even if they type their phone number differently the second time.",
+          "The server decides it, and the same calculation runs for the cart display and for the final order, so the two can't drift apart.",
+        ],
+        points: [
+          "First-order check on account, email and normalised phone",
+          "Size filter matches only variants in stock",
+          "Scheduled sales that start and end on their own",
+          "Delivery rates and promotions editable in the admin",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "alnajd-decor",
+    logo: "/logos/alnajd.png",
+    repo: "",
+    track: "systems",
+    title: "Alnajd Decor",
+    client: "Alnajd Decor — UAE",
+    summary:
+      "Store for laser-cut metal wall art, with a size guide drawn to scale, Stripe Checkout and cash on delivery.",
+    standfirst:
+      "The catalogue arrived as handwritten price sheets. The hard question for a buyer is how big a piece will look on their own wall.",
+    date: "DEC 2026",
+    live: "",
+    image: "/work/alnajd.webp",
+    tags: ["E-commerce", "Payments"],
+    language: "TypeScript",
+    stack: ["Next.js 15", "MySQL", "Stripe", "Tailwind v4"],
+    facts: [
+      { label: "Role", value: "Design & build" },
+      { label: "Catalogue", value: "61 designs" },
+      { label: "Payments", value: "Stripe + cash on delivery" },
+      { label: "Status", value: "Built, not yet public" },
+    ],
+    sections: [
+      {
+        heading: "From handwritten sheets to a catalogue.",
+        body: [
+          "Sixty-one designs — calligraphy, wildlife, cars, landmarks — were taken from the client's price sheets and given a name, description, category and size. Pieces renumbered on a newer sheet keep their old codes, so re-importing renames a product instead of duplicating it.",
+          "Each product page shows the piece as a cut-out, on a wall and in a real photograph, with a size guide drawn to scale. A design with no price cannot be published.",
+        ],
+      },
+      {
+        heading: "Stock is reserved, then released.",
+        body: [
+          "The server re-prices the bag from the database, reserves stock and creates the order before sending anyone to Stripe. If the payment page expires unpaid, a webhook cancels the order and puts the stock back.",
+        ],
+        points: [
+          "Prices never trusted from the browser",
+          "Signed webhook confirms payment even if the tab closes",
+          "Expired checkouts return their stock",
+          "Admin for orders, products, enquiries and delivery rates",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "bun-mee",
+    logo: "/logos/bun-mee.png",
+    repo: "",
+    track: "systems",
+    title: "Bun Mee",
+    client: "Bun Mee Café — Ajman, UAE",
+    summary:
+      "Burger café site with a 3D burger build, a full cart and WhatsApp ordering limited to a 10 km delivery radius.",
+    standfirst:
+      "The café already takes orders on WhatsApp. The site's job was to make those orders complete, priced correctly and close enough to deliver.",
+    date: "DEC 2026",
+    live: "https://bunmee.ae",
+    image: "/work/bun-mee.webp",
+    tags: ["Ordering", "3D"],
+    language: "JavaScript",
+    stack: ["Vite", "Three.js", "GSAP", "PHP"],
+    facts: [
+      { label: "Role", value: "Design, build, deploy" },
+      { label: "Menu", value: "46 items" },
+      { label: "Ordering", value: "WhatsApp + order log" },
+      { label: "Maps", value: "Leaflet, OpenStreetMap" },
+    ],
+    sections: [
+      {
+        heading: "Keep WhatsApp, fix the order.",
+        body: [
+          "Guests build a cart, drop a pin on the map and place the order. The server prices it again from the menu, checks the delivery radius again and saves it. Then WhatsApp opens with the whole order written out and a private receipt link staff can check it against.",
+          "If the server can't be reached, the same written order still goes out on WhatsApp.",
+        ],
+        points: [
+          "Outside 10 km, the order button stays locked",
+          "Prices and radius re-checked on the server",
+          "Private receipt link with live order status",
+          "Staff order log with statuses and CSV export",
+        ],
+      },
+      {
+        heading: "One menu file runs everything.",
+        body: [
+          "The home page, the full menu, the combos and the server all read the same menu data. A price change is one edit, and meal savings are worked out from it rather than typed in.",
+          "Around that sits the fun part: a Three.js burger that builds itself as you scroll.",
+        ],
+      },
+    ],
+  },
   {
     slug: "docmate",
     logo: "/logos/docmate.png",
@@ -572,6 +754,436 @@ export const projects: Project[] = [
 
   /* ===================== CRAFT ===================== */
   {
+    slug: "german-mirror",
+    logo: "/logos/german-mirror.png",
+    repo: "",
+    track: "craft",
+    title: "German Mirror",
+    client: "German Mirror (Mirr Oils) — Hamriyah Free Zone, UAE",
+    summary:
+      "Six-language site for a lubricants manufacturer: 49 products, a 3D pack hero and data sheets that generate themselves.",
+    standfirst:
+      "A lubricants buyer wants a grade, a pack size and a data sheet, in their own language. Everything on the site is arranged around getting them there.",
+    date: "DEC 2026",
+    live: "",
+    image: "/work/german-mirror.webp",
+    tags: ["Catalogue", "Multilingual"],
+    language: "TypeScript",
+    stack: ["Next.js 16", "GSAP", "Three.js", "Lenis"],
+    facts: [
+      { label: "Role", value: "Design & build" },
+      { label: "Languages", value: "Six, including Arabic" },
+      { label: "Products", value: "49" },
+      { label: "Status", value: "Built, awaiting domain switch" },
+    ],
+    sections: [
+      {
+        heading: "Six languages, one source of truth.",
+        body: [
+          "English, Arabic, French, German, Russian and Spanish, with a full right-to-left layout for Arabic. English is the reference, and any missing line falls back to it instead of leaving a gap.",
+          "First-time visitors are sent to their browser's language, and the site remembers if they choose another.",
+        ],
+      },
+      {
+        heading: "Every product comes with its paperwork.",
+        body: [
+          "All 49 products have a page with grades, pack sizes and a 3D pack viewer. Each one also generates a print-ready A4 data sheet in the visitor's language.",
+          "When the client has an official PDF, they upload it through a protected admin page and it replaces the generated one.",
+        ],
+        points: [
+          "Filter by category, range and grade",
+          "Deep links straight to a filtered catalogue",
+          "Product and safety data sheets per product",
+          "Enquiries written out and sent on WhatsApp",
+        ],
+      },
+      {
+        heading: "Oil that behaves like oil.",
+        body: [
+          "The home hero orbits a pack over 130 frames as you scroll, with WebGL oil particles around it. Further down, a liquid-gold surface is drawn live by a shader rather than played as video.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "speed-point",
+    logo: "/logos/speed-point.png",
+    repo: "",
+    track: "craft",
+    title: "Speed Point",
+    client: "Speed Point Business Services — Al Muteena, Dubai",
+    summary:
+      "Business setup and documentation office, opened by a scroll-driven film and built around twelve services with a page each.",
+    standfirst:
+      "Company formation is paperwork, and paperwork is hard to make anyone look at. So the site opens with a stamp coming down.",
+    date: "NOV 2026",
+    live: "https://speedpoint.ae",
+    image: "/work/speed-point.webp",
+    tags: ["Corporate", "Motion"],
+    language: "TypeScript",
+    stack: ["Next.js 16", "React 19", "GSAP", "Tailwind v4"],
+    facts: [
+      { label: "Role", value: "Design, build, deploy" },
+      { label: "Services", value: "12, one page each" },
+      { label: "Rendering", value: "Fully static" },
+      { label: "Enquiries", value: "WhatsApp" },
+    ],
+    sections: [
+      {
+        heading: "The scroll is the playhead.",
+        body: [
+          "A ten-second film runs under the opening: a folder gets stamped, the camera pulls back out of the office, and the building assembles around it. Scrolling moves the film while six short statements in very large type name each part of the job.",
+          "There is a wide cut and a tall cut, chosen by screen orientation. With reduced motion, the film stays still and the statements read as a plain list.",
+        ],
+      },
+      {
+        heading: "Real people, real office.",
+        body: [
+          "The photographs of the office and the 17 staff are the client's own. In a business built on trusting someone with your documents, that matters more than a polished stock image.",
+        ],
+        points: [
+          "Services, contact details and hours in one file",
+          "A new service creates its page, card and sitemap entry",
+          "Enquiry form opens WhatsApp with the message written",
+          "Structured data from the same source as the pages",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "lyon-movers",
+    logo: "/logos/lyon-movers.png",
+    repo: "",
+    track: "craft",
+    title: "Lyon Movers",
+    client: "Lyon Smart Movers — Dubai",
+    summary:
+      "Movers and packers site with a scroll-driven before-and-after hero, a moving guide and a quote form that opens WhatsApp.",
+    standfirst:
+      "Most people hire a mover once every few years, in a hurry, and a little worried. The site answers the worry first and the quote second.",
+    date: "NOV 2026",
+    live: "https://lyonmovers.com",
+    image: "/work/lyon-movers.webp",
+    tags: ["Marketing site", "Local services"],
+    language: "TypeScript",
+    stack: ["Next.js 16", "GSAP ScrollTrigger", "Lenis", "Tailwind v4"],
+    facts: [
+      { label: "Role", value: "Design, build, deploy" },
+      { label: "Services", value: "11" },
+      { label: "From", value: "WordPress" },
+      { label: "Enquiries", value: "WhatsApp or email" },
+    ],
+    sections: [
+      {
+        heading: "Useful before it asks for anything.",
+        body: [
+          "The moving guide carries checklists, packing tips and answers to common questions. The services page keeps an index beside the content, so finding one service among eleven takes one click.",
+        ],
+      },
+      {
+        heading: "Only claims that check out.",
+        body: [
+          "Business facts were checked against the company's existing site. Customer counts, ratings and placeholder testimonials that couldn't be confirmed were left out.",
+          "Old WordPress addresses redirect to their new pages, so the move didn't break existing links.",
+        ],
+        points: [
+          "Pinned process section on the home page",
+          "Quote form validates before it opens WhatsApp",
+          "FAQ marked up for search",
+          "Custom accessible dropdowns",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "greenway-cargo",
+    logo: "/logos/greenway-cargo.png",
+    repo: "",
+    track: "craft",
+    title: "Greenway Cargo",
+    client: "Greenway Cargo — Dubai",
+    summary:
+      "Freight site that follows one container from a Dubai yard to Africa as you scroll, with shipment tracking and a dispatch desk.",
+    standfirst:
+      "Greenway moves cargo from Dubai into Africa. The home page makes that journey in a single scroll.",
+    date: "NOV 2026",
+    live: "https://greenwaycargo.net",
+    image: "/work/greenway-cargo.webp",
+    tags: ["Logistics", "Motion"],
+    language: "JavaScript",
+    stack: ["Vite", "GSAP", "PHP", "MySQL"],
+    facts: [
+      { label: "Role", value: "Design, build, deploy" },
+      { label: "Tracking", value: "Public lookup" },
+      { label: "Dispatch", value: "Staff admin, CSV import" },
+      { label: "Map", value: "d3-geo" },
+    ],
+    sections: [
+      {
+        heading: "One container, one scroll.",
+        body: [
+          "A container is lowered onto a truck. The truck drives past the services, the road meets the sea and becomes a ship, and a cargo jet crosses the clouds. It is one pinned scene from start to finish.",
+          "Every frame is worked out from scroll position alone, so reloading or scrolling back always shows the right moment.",
+        ],
+      },
+      {
+        heading: "Tracking that dispatch can run.",
+        body: [
+          "Customers look up a shipment by its number. Staff add shipments and checkpoints from a protected desk, one at a time or by importing a spreadsheet.",
+        ],
+        points: [
+          "Rate-limited public tracking",
+          "Checkpoints added by dispatch staff",
+          "Route map generated from real geography",
+          "Runs on ordinary PHP hosting",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "mio-frames",
+    logo: "",
+    repo: "",
+    track: "craft",
+    title: "Mio Frames",
+    client: "Freelance — wedding & event videographer",
+    summary:
+      "One-page portfolio where a curved film strip plays real wedding films, then straightens and pulls you inside one.",
+    standfirst:
+      "A videographer's portfolio should move. This one is built as a strip of film, and every frame on it is playing.",
+    date: "DEC 2026",
+    live: "https://mio-portfolio-indol.vercel.app",
+    image: "/work/mio-frames.webp",
+    tags: ["Freelance", "Portfolio"],
+    language: "TypeScript",
+    stack: ["Next.js 16", "GSAP ScrollTrigger", "TypeScript"],
+    facts: [
+      { label: "Role", value: "Design & build" },
+      { label: "Engagement", value: "Freelance" },
+      { label: "Films", value: "11" },
+      { label: "Format", value: "One page" },
+    ],
+    sections: [
+      {
+        heading: "Into the frame.",
+        body: [
+          "The hero is a sagging strip of film threaded between two enormous words. On scroll the letters leave, colour sweeps across, the strip straightens and one frame grows until it fills the screen.",
+          "From there, scrolling moves along the strip from film to film. A plain grid of all eleven sits below for anyone who just wants to pick one.",
+        ],
+      },
+      {
+        heading: "Heavy media, light page.",
+        body: [
+          "The strip plays short silent loops. A full film loads only when someone asks to watch it.",
+        ],
+        points: [
+          "Only the loops on screen play",
+          "Full films open in an accessible player",
+          "Portrait films shown at 9:16, never cropped wide",
+          "Motion can be paused from the header",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "nimisha",
+    logo: "",
+    repo: "",
+    track: "craft",
+    title: "Nimisha",
+    client: "Freelance — graphic designer, Kannur",
+    summary:
+      "Portfolio for a graphic designer whose portrait follows your cursor, with brand, social and print work told in 3D scroll.",
+    standfirst:
+      "A designer's work should be the loudest thing on the page. The one exception is the first second, when she looks at you.",
+    date: "NOV 2026",
+    live: "https://nimisha-portfolio-pi.vercel.app",
+    image: "/work/nimisha.webp",
+    tags: ["Freelance", "Portfolio"],
+    language: "HTML",
+    stack: ["HTML & CSS", "JavaScript", "GSAP", "Lenis"],
+    facts: [
+      { label: "Role", value: "Design & build" },
+      { label: "Engagement", value: "Freelance" },
+      { label: "Framework", value: "None" },
+      { label: "Work shown", value: "Brand, social, print" },
+    ],
+    sections: [
+      {
+        heading: "She looks where you point.",
+        body: [
+          "The portrait in the hero turns to follow the cursor, or a finger on a phone. It is a set of still frames, each labelled by hand with the direction of the gaze, cross-faded as the pointer moves. No video is streamed.",
+          "When the pointer leaves, she looks straight back at you.",
+        ],
+      },
+      {
+        heading: "Hand-written, no build step.",
+        body: [
+          "The site is plain HTML, CSS and one script, with GSAP and Lenis driving the scroll. Visitors who prefer reduced motion get native scrolling instead.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "harriet",
+    logo: "/logos/harriet.png",
+    repo: "",
+    track: "craft",
+    title: "HarrietBuildesign",
+    client: "Freelance — construction & interiors, Kerala",
+    summary:
+      "Multi-page site for a Kerala construction and interior design company. My first client project.",
+    standfirst:
+      "The first site I built for a client: a construction company that wanted homeowners to understand how it works before they call.",
+    date: "JAN 2026",
+    live: "https://harrietbuildesign.com",
+    image: "/work/harriet.webp",
+    tags: ["Freelance", "First client"],
+    language: "TypeScript",
+    stack: ["React", "Vite", "Tailwind CSS", "GSAP"],
+    facts: [
+      { label: "Role", value: "Design & build" },
+      { label: "Engagement", value: "Freelance" },
+      { label: "Built", value: "Dec 2025 – Jan 2026" },
+      { label: "Enquiries", value: "EmailJS" },
+    ],
+    sections: [
+      {
+        heading: "Explain the process, then ask for the call.",
+        body: [
+          "Building a house is a long commitment to a company you've just met. The site gives the process its own page, reduced to four clear steps, next to pages for services, past work and why to choose the firm.",
+          "Every route leads to one action: book a consultation.",
+        ],
+        points: [
+          "Separate pages for services, process and portfolio",
+          "Consultation form delivered by email",
+          "Separate hero artwork for desktop and phones",
+          "React and Vite with shadcn/ui components",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "rodos",
+    logo: "/logos/rodos.png",
+    repo: "rodos-kitchen",
+    track: "craft",
+    title: "RODOS",
+    client: "Rodos Kitchen — Ras Al Khaimah, UAE",
+    summary:
+      "Brand site for a luxury dry-kitchen maker. A scroll-driven 3D steel island, a draggable ring of projects, and not a single framework.",
+    standfirst:
+      "The product is a slab of brushed stainless steel you will live with for twenty years. Photographs of it look like every other kitchen website, so the steel got built in the browser instead.",
+    date: "NOV 2026",
+    live: "https://rodos-kitchen.vercel.app",
+    image: "/work/rodos.webp",
+    tags: ["Brand site", "3D"],
+    language: "HTML",
+    stack: ["Three.js", "GSAP ScrollTrigger", "Lenis", "Static HTML"],
+    facts: [
+      { label: "Role", value: "Design & build" },
+      { label: "Rendering", value: "Hand-written HTML, no build step" },
+      { label: "3D", value: "Three.js via import map" },
+      { label: "Pages", value: "Five, clean URLs" },
+    ],
+    sections: [
+      {
+        heading: "Photographs of steel all look the same.",
+        body: [
+          "Rodos manufactures stainless steel dry kitchens in Ras Al Khaimah and fits them in villas and apartments across the Emirates. The selling point is the material: marine-grade ply, full steel carcasses, finishes that survive Gulf humidity. Every competitor sells that with the same lit showroom photograph, and a photograph can't be turned over.",
+          "So the home page builds the island instead. A Three.js scene takes a stainless kitchen island apart as you scroll — carcass, counter, drawer bank, fittings — with the brushed-steel grain generated procedurally onto a canvas rather than sampled from a photo. The material is lit by the page, which means it reacts to the viewport rather than to whatever the photographer's softbox was doing.",
+        ],
+      },
+      {
+        heading: "A ring of projects you can grab.",
+        body: [
+          "The projects page is a tilted ring of cards in 3D that answers to drag, to scroll and to a click. Each card is its own shader: a rounded-box mask in the fragment stage so corners stay crisp at any scale, and a vertex stage that bows the card in proportion to the ring's angular velocity.",
+          "The effect is that the cards flex like thin steel sheets when you spin them hard and settle flat when you let go — the material behaving like itself, in the navigation.",
+        ],
+        points: [
+          "Custom GLSL, no post-processing passes",
+          "Drag, wheel and click all drive one velocity value",
+          "Aspect-corrected textures, so no card crops wrong",
+          "Labelled cursor switches between Drag and View",
+        ],
+      },
+      {
+        heading: "No framework, deliberately.",
+        body: [
+          "Five pages of hand-written HTML, one stylesheet, three modules. Three.js arrives through an import map from a CDN, so there is no bundler, no node_modules and no build step between the source and what ships. The client can be handed the folder.",
+          "That restraint costs nothing in motion. Lenis drives smooth scroll on GSAP's ticker, ScrollTrigger pins the 3D scenes, and SplitText handles the type. What it buys is a site that will still build in three years, because there is nothing to build.",
+        ],
+      },
+      {
+        heading: "Motion that survives a reload.",
+        body: [
+          "Every animation is a function of scroll position rather than a timeline that fires once, so landing mid-page or scrolling back shows the same state the first pass did. A reduced-motion preference drops the pins and the 3D entirely and leaves a readable static layout.",
+          "Clean URLs, robots.txt and a sitemap ship with it, and a set of launch specs covers the home, kitchens and projects pages plus site-wide checks.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "royal-marble",
+    logo: "/logos/royal-marble.png",
+    repo: "royal-marble-website",
+    track: "craft",
+    title: "Royal Marble",
+    client: "Royal Marble Factory L.L.C — Umm Al Quwain, UAE",
+    summary:
+      "Marketing site for an ISO-certified stone factory. A scroll-scrubbed film, a three.js slab that flips through five stones, and one credential deliberately left offline.",
+    standfirst:
+      "A factory that clad the Spain Pavilion at Expo 2020 was selling itself with a page of stock photography and a PDF that quietly published its employees' names.",
+    date: "NOV 2026",
+    live: "https://royal-marble-hazel.vercel.app",
+    image: "/work/royal-marble.webp",
+    tags: ["Brand site", "3D"],
+    language: "TypeScript",
+    stack: ["Next.js 16", "three.js", "GSAP ScrollTrigger", "Tailwind v4"],
+    facts: [
+      { label: "Role", value: "Design & build" },
+      { label: "Rendering", value: "Static export" },
+      { label: "Hero", value: "240-frame scroll film" },
+      { label: "Pages", value: "Seven" },
+    ],
+    sections: [
+      {
+        heading: "The best credential on the site is the one not published.",
+        body: [
+          "Royal Marble's pre-qualification document is the strongest sales asset the company owns: Expo 2020's Spain Pavilion, Facebook's TECOM fit-out, Firmenich, Marsa Al Arab, Sharjah Healthcare City, Al Reem's Najmat Towers. The previous site linked the whole PDF for download.",
+          "It also contains the landlord's name, employee names, trade licence and lease details. Publishing a document because the good parts are good is how personal data ends up indexed. The track record is on the new site as project and main contractor only, contract values withheld on purpose, and the PDF is not linked at all.",
+        ],
+      },
+      {
+        heading: "A stone company should not be selling stone in stock photography.",
+        body: [
+          "The materials section is a polished slab rendered in three.js that flips through five stones as you scroll, with the stone's name sitting behind the slab and pointer tilt giving the surface something to catch. Swatches jump straight to a stone for anyone who already knows what they want.",
+          "The home hero is a canvas frame sequence scrubbed by scroll — 240 frames at 1920 wide on desktop, 160 at 1080 on mobile, generated from master clips by a script rather than hand-exported. Swapping the film is three commands and no code change.",
+        ],
+        points: [
+          "Pinned canvas film, inset card opening to full bleed",
+          "Pinned horizontal facade rail on desktop, swipe on touch",
+          "Liquid-ink wipe and an elastic headline on the closing CTA",
+          "Photography is the client's own factory and site shoot",
+        ],
+      },
+      {
+        heading: "No image and no paragraph appears twice.",
+        body: [
+          "Seven pages covering the same six services will quietly repeat themselves — the same slab photo on home, services and materials, the same sentence about ISO certification in three places. It reads as a thin site even when the work behind it is not.",
+          "So the rule is written into the repository: the home page owns the 3D materials studio, the service renders and the recent-work rail, and inner pages use different photography for the same topics. It is verified after a build by grepping the exported HTML for repeated image sources rather than trusted to memory.",
+        ],
+      },
+      {
+        heading: "Static, and honest about motion.",
+        body: [
+          "The whole site is a Next.js static export — it builds to a folder that can sit on any host, which matters for a client whose own domain still serves the previous site. Content that is really data lives in one file, so services, materials, projects and FAQs change without touching a component.",
+          "As on every site in this track, motion is a function of scroll position, so reload and scroll-back states match. A reduced-motion preference gets static layouts with no pinning at all.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "pandur",
     logo: "/logos/pandur.svg",
     repo: "pandur-website",
@@ -634,7 +1246,7 @@ export const projects: Project[] = [
     standfirst:
       "Architects are judged on their drawings. The site's only job is to present them at a size where the detail survives.",
     date: "OCT 2026",
-    live: "https://menaarc-ten.vercel.app",
+    live: "https://menaarc.com",
     image: "/work/menaarc.webp",
     tags: ["Corporate", "Editorial"],
     language: "TypeScript",
@@ -813,7 +1425,7 @@ export const projects: Project[] = [
     standfirst:
       "An agency site has a harder brief than its clients' sites: it is the proof.",
     date: "OCT 2026",
-    live: "https://web-branding-three.vercel.app",
+    live: "https://webbranding.ae",
     image: "/work/web-branding.webp",
     tags: ["Agency", "Brand"],
     language: "HTML",
@@ -855,14 +1467,32 @@ export interface ArchiveEntry {
   language: string;
   /** Client's own mark, under /public/logos. "" renders the title alone. */
   logo?: string;
+  /** Private repo — hides the Code link, which would 404 for visitors. */
+  private?: boolean;
 }
 
 export const archiveRepos: ArchiveEntry[] = [
   {
+    repo: "fly-wheel",
+    title: "Fly Wheel Tyre Fixing",
+    note: "Mobile tyre service site for a Dubai workshop.",
+    live: "https://fly-wheel-two.vercel.app",
+    language: "HTML",
+    private: true,
+  },
+  {
+    repo: "Haya-Digital",
+    title: "Haya Digital",
+    note: "Studio site for The Web Branding's sister brand, built with React and Three.js.",
+    live: "https://hayadigital.ae",
+    language: "JavaScript",
+    private: true,
+  },
+  {
     repo: "todaysfit-gym",
     title: "Today's Fit Gym",
     note: "Five-page commercial site for a Bur Dubai gym.",
-    live: "https://todaysfitgym.vercel.app",
+    live: "https://todaysfitgym.com",
     language: "HTML",
     logo: "/logos/todaysfit.png",
   },
@@ -878,7 +1508,7 @@ export const archiveRepos: ArchiveEntry[] = [
     repo: "Micemedia",
     title: "Mice Media",
     note: "Event-management platform — bookings, showcases, services.",
-    live: "https://mice-media.vercel.app",
+    live: "https://micemediaevents.com",
     language: "TypeScript",
     logo: "/logos/micemedia.png",
   },

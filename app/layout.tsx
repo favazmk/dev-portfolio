@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "full-stack developer",
     "Next.js developer",
     "React developer",
-    "content writer",
+    "Three.js developer",
     "portfolio",
     "Dubai",
     "UAE",

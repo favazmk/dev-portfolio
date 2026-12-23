@@ -3,8 +3,8 @@ import Reveal from "@/components/Reveal";
 import SectionHead from "@/components/ui/SectionHead";
 
 /**
- * Profile. Two disciplines stated plainly side by side, because "developer who
- * also writes" is the whole proposition and burying it reads as a hobby.
+ * Profile. The two halves of the build practice, engineering and motion,
+ * stated plainly side by side.
  */
 export default function Profile() {
   return (

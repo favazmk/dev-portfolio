@@ -23,7 +23,7 @@ export default function Contact() {
         <Reveal>
           <div className="rule-signal flex items-baseline justify-between gap-6 pt-5">
             <p className="label text-muted-auto">
-              <span className="numeral">07</span>
+              <span className="numeral">06</span>
               <span className="mx-2 opacity-40">/</span>
               Contact
             </p>

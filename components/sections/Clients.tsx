@@ -55,7 +55,7 @@ export default function Clients() {
           n="02"
           label="Clients"
           title="Brands I've worked with."
-          note="Clinics, freight, events, cafés, gyms, jewellers and retail — across the UAE and India. Some I built for, some I wrote for."
+          note="Clinics, freight, events, cafés, gyms, jewellers and retail — across the UAE and India."
           count={`${clients.length} brands`}
         />
 
@@ -66,8 +66,8 @@ export default function Clients() {
             items={buildClients}
           />
           <Wall
-            title="Copy & content"
-            note="Brands I wrote ad copy, posters and campaign messaging for."
+            title="Brand & campaign"
+            note="Agency brands whose campaigns and creative I worked on."
             items={brandClients}
           />
         </div>

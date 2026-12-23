@@ -124,14 +124,16 @@ export default async function CaseStudy({
                   Visit live site ↗
                 </a>
               ) : null}
-              <a
-                href={`https://github.com/${site.github}/${project.repo}`}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="label link-ul text-muted-auto"
-              >
-                Source ↗
-              </a>
+              {project.repo ? (
+                <a
+                  href={`https://github.com/${site.github}/${project.repo}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="label link-ul text-muted-auto"
+                >
+                  Source ↗
+                </a>
+              ) : null}
               <span className="label text-muted-auto ml-auto">
                 {project.tags.join(" · ")}
               </span>
